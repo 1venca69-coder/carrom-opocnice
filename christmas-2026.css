@@ -1,0 +1,32 @@
+
+#club-christmas{font:16px/1.5 system-ui,sans-serif;position:relative;margin:12px auto;width:calc(100% - 32px);max-width:1180px;isolation:isolate;color:#fff4d7;box-sizing:border-box;border:1px solid #c9ab6655;border-radius:14px;background:linear-gradient(120deg,#102e29,#183f36 60%,#122d38);overflow:hidden}
+#club-christmas *{box-sizing:border-box}
+#club-christmas .christmas-lights{position:absolute;inset:0 0 auto;height:22px;border-top:1px solid #8a9e77;display:flex;justify-content:space-around;pointer-events:none}
+#club-christmas .christmas-bulb{width:7px;height:11px;margin-top:3px;border-radius:3px 3px 50% 50%;background:#ffe5a0;box-shadow:0 0 8px #ffcf6a;animation:christmas-glow 4s ease-in-out infinite alternate}
+#club-christmas .christmas-bulb:nth-child(3n){background:#ffa799;box-shadow:0 0 8px #ffad87;animation-delay:-2s}
+#club-christmas .christmas-bulb:nth-child(3n + 1){background:#b4dce6;box-shadow:0 0 8px #b4dce6;animation-delay:-1s}
+#club-christmas .christmas-content{display:flex;align-items:center;justify-content:center;gap:25px;padding:22px 24px 12px;min-height:144px}
+#club-christmas .christmas-copy{max-width:640px;position:relative;z-index:1}
+#club-christmas .christmas-title{font:600 clamp(21px,2.4vw,30px)/1.2 Georgia,serif;color:#ffe4a0;margin:0 0 6px}
+#club-christmas .christmas-copy p{margin:0;color:#fff4d7;font-size:16px;line-height:1.55}
+#club-christmas .christmas-signature{display:block;color:#dbd0aa;font-size:14px;margin-top:4px}
+#club-christmas .christmas-scene{width:245px;height:126px;flex-shrink:0;pointer-events:none}
+#club-christmas .christmas-spark{transform-origin:197px 75px;animation:christmas-glow 3s ease-in-out infinite alternate}
+#club-christmas .christmas-snow{position:absolute;inset:15px 0 0;overflow:hidden;pointer-events:none;z-index:0}
+#club-christmas .christmas-flake{position:absolute;top:-8px;width:3px;height:3px;background:#fff;border-radius:50%;opacity:.48;animation:christmas-fall linear infinite}
+#club-christmas .christmas-effects{display:block;margin:0 14px 9px auto;padding:4px 8px;border:1px solid #aa945c66;border-radius:6px;color:#e3d8b8;background:transparent;font:14px/1.5 system-ui;cursor:pointer;position:relative;z-index:2;min-height:30px}
+#club-christmas .christmas-effects:focus-visible{outline:2px solid #ffe4a0;outline-offset:2px}
+#club-christmas.christmas-quiet .christmas-scene,#club-christmas.christmas-quiet .christmas-snow,#club-christmas.christmas-quiet .christmas-title,#club-christmas.christmas-quiet .christmas-signature,#club-christmas.christmas-quiet .christmas-effects{display:none}
+#club-christmas.christmas-quiet .christmas-content{min-height:0;padding:19px 16px 10px;text-align:center}
+#club-christmas.christmas-quiet .christmas-copy{max-width:none}
+#club-christmas.christmas-quiet .christmas-copy p{font-size:14px}
+#club-christmas.christmas-quiet .christmas-bulb{height:6px;width:5px;animation:none;box-shadow:0 0 4px #ffcf6a88}
+#club-christmas.christmas-paused *,#club-christmas.christmas-quiet *{animation-play-state:paused!important}
+#club-christmas.christmas-paused .christmas-snow{display:none}
+@keyframes christmas-glow{from{opacity:.6}to{opacity:1}}
+@keyframes christmas-fall{to{transform:translate(18px,180px)}}
+@media(max-width:600px){#club-christmas{width:calc(100% - 20px);margin:10px auto}#club-christmas .christmas-content{gap:4px;padding:24px 14px 10px;flex-direction:column;text-align:center}#club-christmas .christmas-scene{height:85px;width:180px}#club-christmas .christmas-copy p{font-size:15px}#club-christmas .christmas-title{font-size:24px}#club-christmas .christmas-effects{margin:0 auto 10px}}
+@media(prefers-reduced-motion:reduce){#club-christmas *{animation:none!important}#club-christmas .christmas-snow{display:none}}
+@media print{#club-christmas{display:none!important}}
+
+#club-christmas.christmas-background *{animation-play-state:paused!important}
