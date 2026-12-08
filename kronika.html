@@ -1,0 +1,55 @@
+<!doctype html><html lang="cs"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Kronika carromové Opočnice</title><style>*{box-sizing:border-box}body{margin:0;background:radial-gradient(#65462c,#21140d);color:#e9cf95;font-family:Georgia,serif;height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px}#book{position:relative;display:flex;perspective:1800px;width:min(96vw,calc((100dvh - 100px)*1.414));aspect-ratio:1.414;background:#59331d;border:5px solid #79502b;border-radius:8px;box-shadow:0 12px 30px #0009;touch-action:pan-y} .page{width:50%;height:100%;object-fit:contain;background:#e8d6ac;cursor:pointer;box-shadow:inset 0 0 12px #50351e}#leaf{position:absolute;top:0;left:50%;width:50%;height:100%;transform-origin:left center;transform-style:preserve-3d;z-index:5;pointer-events:none}#leaf img{position:absolute;width:100%;height:100%;object-fit:contain;backface-visibility:hidden;background:#e8d6ac}#back{transform:rotateY(180deg)}button{background:#51301c;color:#f5deb0;border:1px solid #c6a05a;border-radius:6px;padding:8px 18px;font-size:18px}button:disabled{opacity:.35}nav{display:flex;align-items:center;gap:14px}small{text-align:center}@media(max-width:600px) and (orientation:portrait){#book{width:min(96vw,calc((100dvh - 110px)*.707));aspect-ratio:.707}#left{display:none}#right{width:100%}#leaf{left:0;width:100%}}
+[hidden]{display:none!important}
+#book{width:min(96vw,calc((100dvh - 155px)*1.414));flex-shrink:0}
+body{min-height:320px;gap:8px}small{padding:0 10px}footer{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 16px;font-size:.9rem;text-align:center;padding:0 8px}a{color:#f5deb0;text-underline-offset:3px}
+#count{min-width:5ch;text-align:center}button{min-height:44px;cursor:pointer}
+:focus-visible{outline:2px solid #fff3af;outline-offset:3px}
+body.embedded footer{display:none}body.embedded #book{width:min(96vw,calc((100dvh - 125px)*1.414))}
+@media (max-width:680px) and (orientation:portrait){#book,body.embedded #book{width:min(96vw,calc((100dvh - 139px)*.707));aspect-ratio:.707}#left{display:none}#right{width:100%}#leaf{left:0;width:100%}}
+</style><div id="book" aria-label="Listy kroniky"><img class="page" id="left" alt=""><img class="page" id="right" alt="Obálka klubové kroniky" src="https://carrom-opocnice-klub.dustypanda4.chatgpt.site/kronika/strany/01.jpg" fetchpriority="high"><div id="leaf" hidden><img id="front" alt=""><img id="back" alt=""></div></div><nav aria-label="Listování kronikou"><button id="prev" type="button" aria-label="Předchozí strana">‹ Zpět</button><span id="count" aria-live="polite"></span><button id="next" type="button" aria-label="Další strana">Dál ›</button></nav><small>Listuj prstem, kliknutím na stránku nebo šipkami. Na mobilu otoč displej pro dvojstranu.</small><footer><a href="./#kronika">Zpět do Modré síly</a> <a href="https://carrom-opocnice-klub.dustypanda4.chatgpt.site/kronika/text">Textová verze a překlady</a></footer><noscript>Pro listování zapni JavaScript nebo otevři textovou verzi.</noscript><script>
+"use strict";
+const $=id=>document.getElementById(id);
+const single=matchMedia("(max-width:680px) and (orientation:portrait)");
+const reduce=matchMedia("(prefers-reduced-motion: reduce)");
+if(new URLSearchParams(location.search).get("embed")==="1")document.body.classList.add("embedded");
+const pages=Array.from({length:19},(_,n)=>"https://carrom-opocnice-klub.dustypanda4.chatgpt.site/kronika/strany/"+String(n+1).padStart(2,"0")+".jpg");
+let i=0,busy=false;
+const blank='data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" width="595" height="842"%3E%3Crect width="100%25" height="100%25" fill="%23e8d6ac"/%3E%3C/svg%3E';
+const img=n=>pages[n]||blank;
+function draw(){
+ const left=single.matches || !i ? -1 : i-1;
+ $("left").src=img(left);$("left").alt=left<0?"":"Strana "+(left+1);
+ $("right").src=img(i);$("right").alt=i===0?"Obálka klubové kroniky":"Strana "+(i+1);
+ $("count").textContent=(!single.matches&&i ? i+"–":"")+(i+1)+" / "+pages.length;
+ $("prev").disabled=i===0;$("next").disabled=i===pages.length-1;
+}
+function turn(d){
+ if(busy)return;
+ let n=single.matches?i+d:d>0?(i===0?2:i+2):i-2;
+ n=Math.max(0,Math.min(pages.length-1,n));if(n===i)return;
+ const leaf=$("leaf"), old=i;
+ if(reduce.matches||!leaf.animate){i=n;draw();return;}
+ busy=true;leaf.hidden=false;
+ $("front").src=img(d>0?old:n);
+ $("back").src=img(single.matches?(d>0?n:old):(d>0?n-1:old-1));
+ if(d>0)$("right").src=img(n);else if(!single.matches)$("left").src=img(n-1);
+ const a=leaf.animate([{transform:"rotateY("+(d>0?0:-180)+"deg)"},{transform:"rotateY("+(d>0?-180:0)+"deg)"}],{duration:480,easing:"ease-in-out",fill:"forwards"});
+ a.onfinish=()=>{i=n;leaf.hidden=true;busy=false;a.cancel();draw();};
+}
+$("prev").onclick=()=>turn(-1);$("next").onclick=()=>turn(1);
+$("left").onclick=()=>turn(-1);$("right").onclick=()=>turn(1);
+document.addEventListener("keydown",e=>{
+ if(e.altKey||e.ctrlKey||e.metaKey||!["ArrowLeft","ArrowRight"].includes(e.key))return;
+ e.preventDefault();turn(e.key==="ArrowRight"?1:-1);
+});
+let touch=null,swipedAt=0;const book=$("book");
+book.addEventListener("touchstart",e=>{touch=e.touches.length===1?[e.touches[0].clientX,e.touches[0].clientY]:null},{passive:true});
+book.addEventListener("touchcancel",()=>{touch=null},{passive:true});
+book.addEventListener("touchend",e=>{const t=touch;touch=null;if(!t||!e.changedTouches.length)return;
+ const p=e.changedTouches[0],x=p.clientX-t[0],y=p.clientY-t[1];
+ if(Math.abs(x)>46&&Math.abs(x)>1.5*Math.abs(y)){swipedAt=Date.now();turn(x<0?1:-1);}
+},{passive:true});
+book.addEventListener("click",e=>{if(Date.now()-swipedAt<400){e.preventDefault();e.stopPropagation()}},true);
+single.addEventListener("change",()=>{if(!busy){if(!single.matches&&i%2)i=Math.min(pages.length-1,i+1);draw();}});
+draw();
+</script></html>
