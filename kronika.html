@@ -19,6 +19,9 @@ nav{flex-wrap:wrap;justify-content:center;gap:8px 12px}
 #zoom-scroll{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;background:#251710;touch-action:pan-x pan-y pinch-zoom}
 #zoom-image{display:block;width:var(--reading-zoom,100%);height:auto;max-width:none;margin:0 auto}
 @media (max-width:360px){nav{gap:4px 7px}nav button{padding-inline:10px}.zoom-tools{gap:4px}.zoom-tools button{padding-inline:7px}}
+button:not([disabled]){accent-color:#336788}
+nav button,.zoom-tools button{background:#336788;color:#fff;border:1px solid #d5e5f1;border-radius:6px}
+nav button:not(:disabled):hover,.zoom-tools button:not(:disabled):hover{background:#28546f}
 </style><div id="book" aria-label="Listy kroniky"><img class="page" id="left" alt=""><img class="page" id="right" alt="Obálka klubové kroniky" src="https://carrom-opocnice-klub.dustypanda4.chatgpt.site/kronika/strany/01.jpg" fetchpriority="high"><div id="leaf" hidden><img id="front" alt=""><img id="back" alt=""></div></div><nav aria-label="Listování kronikou"><button id="prev" type="button" aria-label="Předchozí strana">‹ Zpět</button><span id="count" aria-live="polite"></span><button id="next" type="button" aria-label="Další strana">Dál ›</button><button type="button" id="zoom-open" title="Zvětšit stránku při čtení"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.4 15.4 5 5"/></svg>Zvětšit</button></nav>
 <dialog id="reading-zoom" aria-label="Zvětšená stránka kroniky">
  <div class="zoom-tools">
