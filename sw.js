@@ -1,6 +1,6 @@
 const cachePrefix = `carrom-opocnice:${self.registration.scope}:`;
-const cacheName = `${cachePrefix}v32`;
-const assets = ["./carrom-avatar-2026-12-11.jpg", "./christmas-2026.css?v=trvala-modra", "./christmas-2026.js?v=20261204", "./fotogalerie/turnajove-poradi.jpg", "./fotogalerie/hra-u-dvou-desek.jpg", "./fotogalerie/skupinova-fotografie.jpg", "./fotogalerie/letohrad-2026-10-03-26.jpg", "./manifest.webmanifest", "./ikona-192.png", "./ikona-512.png",
+const cacheName = `${cachePrefix}v33`;
+const assets = ["./carrom-avatar-2026-12-11.jpg", "./christmas-2026.css?v=puvodni-zelena", "./christmas-2026.js?v=nazev-klubu", "./fotogalerie/turnajove-poradi.jpg", "./fotogalerie/hra-u-dvou-desek.jpg", "./fotogalerie/skupinova-fotografie.jpg", "./fotogalerie/letohrad-2026-10-03-26.jpg", "./manifest.webmanifest", "./ikona-192.png", "./ikona-512.png",
   "./fotogalerie/letohrad-2026-10-03-04.jpg",
   "./fotogalerie/letohrad-2026-10-03-05.jpg",
   "./fotogalerie/letohrad-2026-10-03-07.jpg",
