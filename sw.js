@@ -1,5 +1,5 @@
 const cachePrefix = `carrom-opocnice:${self.registration.scope}:`;
-const cacheName = `${cachePrefix}v33`;
+const cacheName = `${cachePrefix}v34`;
 const assets = ["./carrom-avatar-2026-12-11.jpg", "./christmas-2026.css?v=puvodni-zelena", "./christmas-2026.js?v=nazev-klubu", "./fotogalerie/turnajove-poradi.jpg", "./fotogalerie/hra-u-dvou-desek.jpg", "./fotogalerie/skupinova-fotografie.jpg", "./fotogalerie/letohrad-2026-10-03-26.jpg", "./manifest.webmanifest", "./ikona-192.png", "./ikona-512.png",
   "./fotogalerie/letohrad-2026-10-03-04.jpg",
   "./fotogalerie/letohrad-2026-10-03-05.jpg",
@@ -16,7 +16,7 @@ const assets = ["./carrom-avatar-2026-12-11.jpg", "./christmas-2026.css?v=puvodn
   "./fotogalerie/opoliga-2026-11-04-2.jpg",
   "./fotogalerie/opoliga-2026-11-25-1.webp",
   "./fotogalerie/opoliga-2026-11-25-2.webp"];
-const appFiles = ["./", "./index.html", "./CMV_Carrom_kartoteka.html", ...assets];
+const appFiles = ["./", "./index.html", "./CMV_Carrom_kartoteka.html", "./kronika.html", ...assets];
 
 self.addEventListener("install", event => {
   event.waitUntil((async () => {

@@ -1,4 +1,4 @@
-<!doctype html><html lang="cs"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Kronika carromové Opočnice</title><style>*{box-sizing:border-box}body{margin:0;background:radial-gradient(#65462c,#21140d);color:#e9cf95;font-family:Georgia,serif;height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px}#book{position:relative;display:flex;perspective:1800px;width:min(96vw,calc((100dvh - 100px)*1.414));aspect-ratio:1.414;background:#59331d;border:5px solid #79502b;border-radius:8px;box-shadow:0 12px 30px #0009;touch-action:pan-y} .page{width:50%;height:100%;object-fit:contain;background:#e8d6ac;cursor:pointer;box-shadow:inset 0 0 12px #50351e}#leaf{position:absolute;top:0;left:50%;width:50%;height:100%;transform-origin:left center;transform-style:preserve-3d;z-index:5;pointer-events:none}#leaf img{position:absolute;width:100%;height:100%;object-fit:contain;backface-visibility:hidden;background:#e8d6ac}#back{transform:rotateY(180deg)}button{background:#51301c;color:#f5deb0;border:1px solid #c6a05a;border-radius:6px;padding:8px 18px;font-size:18px}button:disabled{opacity:.35}nav{display:flex;align-items:center;gap:14px}small{text-align:center}@media(max-width:600px) and (orientation:portrait){#book{width:min(96vw,calc((100dvh - 110px)*.707));aspect-ratio:.707}#left{display:none}#right{width:100%}#leaf{left:0;width:100%}}
+<!doctype html><html lang="cs"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Kronika carromové Opočnice</title><link rel="canonical" href="https://carrom-opocnice-klub.dustypanda4.chatgpt.site/kronika"><style>*{box-sizing:border-box}body{margin:0;background:radial-gradient(#65462c,#21140d);color:#e9cf95;font-family:Georgia,serif;height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px}#book{position:relative;display:flex;perspective:1800px;width:min(96vw,calc((100dvh - 100px)*1.414));aspect-ratio:1.414;background:#59331d;border:5px solid #79502b;border-radius:8px;box-shadow:0 12px 30px #0009;touch-action:pan-y} .page{width:50%;height:100%;object-fit:contain;background:#e8d6ac;cursor:pointer;box-shadow:inset 0 0 12px #50351e}#leaf{position:absolute;top:0;left:50%;width:50%;height:100%;transform-origin:left center;transform-style:preserve-3d;z-index:5;pointer-events:none}#leaf img{position:absolute;width:100%;height:100%;object-fit:contain;backface-visibility:hidden;background:#e8d6ac}#back{transform:rotateY(180deg)}button{background:#51301c;color:#f5deb0;border:1px solid #c6a05a;border-radius:6px;padding:8px 18px;font-size:18px}button:disabled{opacity:.35}nav{display:flex;align-items:center;gap:14px}small{text-align:center}@media(max-width:600px) and (orientation:portrait){#book{width:min(96vw,calc((100dvh - 110px)*.707));aspect-ratio:.707}#left{display:none}#right{width:100%}#leaf{left:0;width:100%}}
 [hidden]{display:none!important}
 #book{width:min(96vw,calc((100dvh - 155px)*1.414));flex-shrink:0}
 body{min-height:320px;gap:8px}small{padding:0 10px}footer{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 16px;font-size:.9rem;text-align:center;padding:0 8px}a{color:#f5deb0;text-underline-offset:3px}
@@ -22,9 +22,26 @@ nav{flex-wrap:wrap;justify-content:center;gap:8px 12px}
 @media (max-width:360px){nav{gap:4px 7px}nav button{padding-inline:10px}.zoom-tools{gap:4px}.zoom-tools button{padding-inline:7px}}
 nav button,.zoom-tools button{background:#256b2b;color:#fff;border:1px solid #bad5b7;border-radius:6px}
 nav button:not(:disabled):hover,.zoom-tools button:not(:disabled):hover{background:#17491d}
-</style><div id="book" aria-label="Listy kroniky"><img class="page" id="left" alt=""><img class="page" id="right" alt="Obálka klubové kroniky" src="https://carrom-opocnice-klub.dustypanda4.chatgpt.site/kronika/strany/01.jpg" fetchpriority="high"><div id="leaf" hidden><img id="front" alt=""><img id="back" alt=""></div></div><nav aria-label="Listování kronikou"><button id="prev" type="button" aria-label="Předchozí strana">‹ Zpět</button><span id="count" aria-live="polite"></span><button id="next" type="button" aria-label="Další strana">Dál ›</button><button type="button" id="zoom-open" title="Zvětšit stránku při čtení"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.4 15.4 5 5"/></svg>Zvětšit</button></nav>
+
+#book .toc-hotspots,#zoom-paper .toc-hotspots{position:absolute;pointer-events:none;z-index:2}
+.toc-hint{position:absolute;top:45.7%;left:10.7%;right:8%;color:#351b09;font:700 clamp(10px,1.35vw,15px)/1.2 system-ui;pointer-events:none}
+.toc-spot{position:absolute;min-height:0;padding:0;border:1px solid transparent;border-radius:4px;background:transparent;pointer-events:auto}
+.toc-spot:hover,.toc-spot:focus-visible{background:rgba(37,107,43,.13);border-color:#256b2b;outline:2px solid #256b2b;outline-offset:0}
+#zoom-paper{position:relative;width:var(--reading-zoom,100%);margin:0 auto}
+#zoom-image{width:100%;margin:0}
+#toc-zoom{inset:0}
+#toc-dialog{width:min(94vw,570px);max-height:85dvh;overflow:auto;border:1px solid #c6a05a;border-radius:10px;background:#352216;color:#fff4d8;padding:14px 18px;font:1rem/1.35 system-ui}
+#toc-dialog::backdrop{background:#160d09db}
+#toc-dialog h1{font:700 1.4rem Georgia,serif;margin:3px 0 8px}#toc-dialog p{margin:0 0 10px}
+#toc-list{margin:0 0 12px;padding:0;list-style:none}
+#toc-list button{display:flex;align-items:center;text-align:left;width:100%;margin:3px 0;font:inherit;gap:12px;padding:7px 10px;color:#fff4d8}
+#toc-list button:hover,#toc-close:hover{background:#70472c}
+#toc-list small{margin-left:auto;white-space:nowrap;padding:0;color:#eccc90}
+@media (max-width:480px) and (orientation:portrait){#book,body.embedded #book{width:min(96vw,calc((100dvh - 163px)*.707))}}
+</style><div id="book" aria-label="Listy kroniky"><img class="page" id="left" alt=""><img class="page" id="right" alt="Obálka klubové kroniky" src="https://carrom-opocnice-klub.dustypanda4.chatgpt.site/kronika/strany/01.jpg" fetchpriority="high"><div id="leaf" hidden><img id="front" alt=""><img id="back" alt=""></div><div id="toc-book" class="toc-hotspots" hidden></div></div><nav aria-label="Listování kronikou"><button id="prev" type="button" aria-label="Předchozí strana">‹ Zpět</button><span id="count" aria-live="polite"></span><button id="next" type="button" aria-label="Další strana">Dál ›</button><button type="button" id="zoom-open" title="Zvětšit stránku při čtení"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.4 15.4 5 5"/></svg>Zvětšit</button><button type="button" id="toc-open">Obsah</button></nav>
 <dialog id="reading-zoom" aria-label="Zvětšená stránka kroniky">
  <div class="zoom-tools">
+  <button type="button" id="zoom-toc">↖ Zpět na obsah</button>
   <button type="button" id="zoom-prev">Předchozí</button>
   <select id="zoom-page" aria-label="Stránka k přečtení"></select>
   <button type="button" id="zoom-next">Další</button>
@@ -34,8 +51,14 @@ nav button:not(:disabled):hover,.zoom-tools button:not(:disabled):hover{backgrou
   <button type="button" id="zoom-close">Zavřít</button>
  </div>
  <p class="zoom-edge-tip">Listuj i kliknutím nebo ťuknutím na levý či pravý okraj listu.</p>
- <div id="zoom-scroll" tabindex="0" aria-label="Posouvání zvětšené stránky"><img id="zoom-image" alt="" draggable="false"></div>
-</dialog><small>Listuj prstem, kliknutím na stránku nebo šipkami. Na mobilu otoč displej pro dvojstranu.</small><footer><a href="./#kronika">Zpět do Modré síly</a> <a href="https://carrom-opocnice-klub.dustypanda4.chatgpt.site/kronika/text">Textová verze a překlady</a></footer><noscript>Pro listování zapni JavaScript nebo otevři textovou verzi.</noscript><script>
+ <div id="zoom-scroll" tabindex="0" aria-label="Posouvání zvětšené stránky"><div id="zoom-paper"><img id="zoom-image" alt="" draggable="false"><div id="toc-zoom" class="toc-hotspots" hidden></div></div></div>
+</dialog>
+<dialog id="toc-dialog" aria-labelledby="toc-title">
+ <h1 id="toc-title">Obsah kroniky</h1>
+ <p>Vyber kapitolu a kronika se otevře na jejím začátku.</p>
+ <ol id="toc-list"></ol>
+ <button type="button" id="toc-close">Zavřít</button>
+</dialog><small>Listuj prstem, kliknutím na stránku nebo šipkami. Na mobilu otoč displej pro dvojstranu.</small><footer><a href="./#kronika">Zpět do aplikace</a> <a href="https://carrom-opocnice-klub.dustypanda4.chatgpt.site/kronika/text">Textová verze a překlady</a></footer><noscript>Pro listování zapni JavaScript nebo otevři textovou verzi.</noscript><script>
 "use strict";
 const $=id=>document.getElementById(id);
 const single=matchMedia("(max-width:680px) and (orientation:portrait)");
@@ -51,6 +74,7 @@ function draw(){
  $("right").src=img(i);$("right").alt=i===0?"Obálka klubové kroniky":"Strana "+(i+1);
  $("count").textContent=(!single.matches&&i ? i+"–":"")+(i+1)+" / "+pages.length;
  $("prev").disabled=i===0;$("next").disabled=i===pages.length-1;
+ placeContents();
 }
 function turn(d){
  if(busy)return;
@@ -58,7 +82,7 @@ function turn(d){
  n=Math.max(0,Math.min(pages.length-1,n));if(n===i)return;
  const leaf=$("leaf"), old=i;
  if(reduce.matches||!leaf.animate){i=n;draw();return;}
- busy=true;leaf.hidden=false;
+ busy=true;leaf.hidden=false;$("toc-book").hidden=true;
  $("front").src=img(d>0?old:n);
  $("back").src=img(single.matches?(d>0?n:old):(d>0?n-1:old-1));
  if(d>0)$("right").src=img(n);else if(!single.matches)$("left").src=img(n-1);
@@ -66,9 +90,11 @@ function turn(d){
  a.onfinish=()=>{i=n;leaf.hidden=true;busy=false;a.cancel();draw();};
 }
 $("prev").onclick=()=>turn(-1);$("next").onclick=()=>turn(1);
-$("left").onclick=()=>turn(-1);$("right").onclick=()=>turn(1);
+// Do not treat unused space on the contents page as a page-turn gesture.
+$("left").onclick=()=>{if(contentsSide()!=="left")turn(-1);};
+$("right").onclick=()=>{if(contentsSide()!=="right")turn(1);};
 document.addEventListener("keydown",e=>{
- if($("reading-zoom").open||e.altKey||e.ctrlKey||e.metaKey||!["ArrowLeft","ArrowRight"].includes(e.key))return;
+ if($("reading-zoom").open||$("toc-dialog").open||e.altKey||e.ctrlKey||e.metaKey||!["ArrowLeft","ArrowRight"].includes(e.key))return;
  e.preventDefault();turn(e.key==="ArrowRight"?1:-1);
 });
 let touch=null,swipedAt=0;const book=$("book");
@@ -86,7 +112,7 @@ const zoomSizes=[100,125,150,175,200,250,300];
 let zoomIdx=0,zoomPage=0,zoomPress=null;
 function zoomDraw(){
  const pct=zoomSizes[zoomIdx];
- zoomImage.style.setProperty("--reading-zoom",pct+"%");
+ $("zoom-paper").style.setProperty("--reading-zoom",pct+"%");
  $("zoom-level").textContent=pct+" %";
  $("zoom-minus").disabled=zoomIdx===0;
  $("zoom-plus").disabled=zoomIdx===zoomSizes.length-1;
@@ -96,7 +122,8 @@ function zoomPick(){
  $("zoom-prev").disabled=page===0;
  $("zoom-next").disabled=page===pages.length-1;
  zoomImage.src=img(page);
- zoomImage.alt=page===0?"Obálka klubové kroniky":"Strana "+(page+1);
+ $("toc-zoom").hidden=page!==1;
+ zoomImage.alt=page===1?"Obsah kroniky":page===0?"Obálka klubové kroniky":"Strana "+(page+1);
  zoomScroll.scrollTo(0,0);
 }
 $("zoom-open").addEventListener("click",()=>{
@@ -124,6 +151,10 @@ function zoomTurn(step){
  if(target<0||target>=pages.length)return;
  zoomSelect.value=String(target);zoomPick();
 }
+$("zoom-toc").addEventListener("click",()=>{
+ if(!zoomDialog.open)return;
+ zoomSelect.value="1";zoomPick();zoomScroll.focus({preventScroll:true});
+});
 $("zoom-prev").addEventListener("click",()=>zoomTurn(-1));
 $("zoom-next").addEventListener("click",()=>zoomTurn(1));
 zoomImage.addEventListener("pointerdown",e=>{zoomPress=e.isPrimary?[e.clientX,e.clientY]:null;});
@@ -131,6 +162,7 @@ zoomImage.addEventListener("pointercancel",()=>{zoomPress=null;});
 zoomImage.addEventListener("click",e=>{
  const press=zoomPress;zoomPress=null;
  if(!press||e.button!==0||Math.hypot(e.clientX-press[0],e.clientY-press[1])>12)return;
+ if(zoomPage===1)return; // On the contents leaf, the chapter links own taps.
  const rect=zoomScroll.getBoundingClientRect();
  const x=e.clientX-rect.left,edge=zoomScroll.clientWidth*.19;
  if(x>=0&&x<edge)zoomTurn(-1);
@@ -146,6 +178,73 @@ zoomDialog.addEventListener("close",()=>{
  draw();$("zoom-open").focus();
 });
 
+
+const chapters=[
+ [3,"Hey, je tu carrom!"],
+ [5,"Účastníci zájezdu"],
+ [7,"Jsme z. s. a kdo je víc?"],
+ [8,"Bernard Opoliga"],
+ [9,"Pořád se neděje nic"],
+ [10,"Co má Josef Švejk společného s carromem v Opočnici?"],
+ [11,"Zrození Luboška"],
+ [12,"Carrom není běžná hra, jsou to nervy naložené v kýblu"],
+ [13,"Nový, velký stůl…"],
+ [14,"Byli jsme na ME v carromu"],
+ [15,"Hlásíme se z Letohradu"],
+ [17,"Carrom, to je to, oč tu běží!"]
+];
+const tocBook=$("toc-book"),tocZoom=$("toc-zoom"),tocDialog=$("toc-dialog");
+let tocJumped=false;
+function contentsSide(){return single.matches?(i===1?"right":null):(i===2?"left":null);}
+function placeContents(){
+ const side=contentsSide();
+ const page=side?$(side):null;
+ tocBook.hidden=busy||!page;
+ if(tocBook.hidden)return;
+ const pic=page.getBoundingClientRect();
+ const box=book.getBoundingClientRect();
+ const factor=Math.min(pic.width/1012,pic.height/1432);
+ const w=1012*factor,h=1432*factor;
+ Object.assign(tocBook.style,{width:w+"px",height:h+"px",left:(pic.left-box.left-book.clientLeft+(pic.width-w)/2)+"px",top:(pic.top-box.top-book.clientTop+(pic.height-h)/2)+"px"});
+}
+function jumpToChapter(page){
+ if(busy)return;
+ const target=page-1;
+ if(tocDialog.open){tocJumped=true;tocDialog.close();}
+ if(zoomDialog.open){zoomSelect.value=String(target);zoomPick();$("zoom-close").focus();return;}
+ zoomPage=target;
+ i=single.matches?target:Math.min(pages.length-1,target+(target%2));
+ draw();$("zoom-open").focus();
+}
+function chapterButton(page,title){
+ const b=document.createElement("button");
+ b.type="button";b.setAttribute("aria-label",title+", strana "+page);
+ b.addEventListener("click",()=>jumpToChapter(page));return b;
+}
+if(document.createElement){
+ for(const area of [tocBook,tocZoom]){
+  const hint=document.createElement("span");
+  hint.className="toc-hint";hint.textContent="↗ Klikni nebo ťukni na název kapitoly.";
+  hint.setAttribute("aria-hidden","true");area.append(hint);
+ }
+ chapters.forEach(([page,title],j)=>{
+  for(const area of [tocBook,tocZoom]){
+   const b=chapterButton(page,title);b.className="toc-spot";
+   Object.assign(b.style,{top:(10.79+j*2.77)+"%",left:"7%",width:"87%",height:"2.77%"});
+   area.append(b);
+  }
+  const li=document.createElement("li"),b=chapterButton(page,title),label=document.createElement("span"),count=document.createElement("small");
+  label.textContent=title;count.textContent="str. "+page;b.append(label,count);li.append(b);$("toc-list").append(li);
+ });
+}
+$("toc-open").addEventListener("click",()=>{
+ if(busy)return;
+ tocJumped=false;tocDialog.showModal();
+ $("toc-list").querySelector("button")?.focus();
+});
+$("toc-close").addEventListener("click",()=>tocDialog.close());
+tocDialog.addEventListener("close",()=>{if(!tocJumped)$("toc-open").focus();});
+if(typeof ResizeObserver!=="undefined")new ResizeObserver(placeContents).observe(book);
+
 draw();
 </script></html>
-
