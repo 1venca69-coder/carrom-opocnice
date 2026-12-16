@@ -56,7 +56,7 @@ nav button:not(:disabled):hover,.zoom-tools button:not(:disabled):hover{backgrou
 <dialog id="toc-dialog" aria-labelledby="toc-title">
  <h1 id="toc-title">Obsah kroniky</h1>
  <p>Vyber kapitolu a kronika se otevře na jejím začátku.</p>
- <ol id="toc-list"></ol><p><button id="advent-open" type="button">Než o Vánocích utichnou carromové desky · str. 20–21</button></p><p><a href="https://carrom-opocnice-klub.dustypanda4.chatgpt.site/kronika/text#advent-2026">Text adventního článku a překlady</a></p>
+ <ol id="toc-list"></ol><p><button id="advent-open" type="button">Než o Vánocích utichnou carromové desky · str. 19–20</button></p><p><a href="https://carrom-opocnice-klub.dustypanda4.chatgpt.site/kronika/text#advent-2026">Text adventního článku a překlady</a></p>
  <button type="button" id="toc-close">Zavřít</button>
 </dialog><small>Listuj prstem, kliknutím na stránku nebo šipkami. Na mobilu otoč displej pro dvojstranu.</small><footer><a href="./#kronika">Zpět do aplikace</a> <a href="https://carrom-opocnice-klub.dustypanda4.chatgpt.site/kronika/text">Textová verze a překlady</a></footer><noscript>Pro listování zapni JavaScript nebo otevři textovou verzi.</noscript><script>
 "use strict";
@@ -64,7 +64,7 @@ const $=id=>document.getElementById(id);
 const single=matchMedia("(max-width:680px) and (orientation:portrait)");
 const reduce=matchMedia("(prefers-reduced-motion: reduce)");
 if(new URLSearchParams(location.search).get("embed")==="1")document.body.classList.add("embedded");
-const pages=Array.from({length:21},(_,n)=>"https://carrom-opocnice-klub.dustypanda4.chatgpt.site/kronika/strany/"+String(n+1).padStart(2,"0")+".jpg"+(n>=19?"?v=advent-full":""));
+const pages=Array.from({length:20},(_,n)=>"https://carrom-opocnice-klub.dustypanda4.chatgpt.site/kronika/strany/"+String(n+1).padStart(2,"0")+".jpg"+(n>=18?"?v=advent-photo":""));
 let i=0,busy=false;
 const blank='data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" width="595" height="842"%3E%3Crect width="100%25" height="100%25" fill="%23e8d6ac"/%3E%3C/svg%3E';
 const img=n=>pages[n]||blank;
@@ -213,6 +213,7 @@ function jumpToChapter(page){
  if(tocDialog.open){tocJumped=true;tocDialog.close();}
  if(zoomDialog.open){zoomSelect.value=String(target);zoomPick();$("zoom-close").focus();return;}
  zoomPage=target;
+ if(page===19&&!single.matches){i=19;draw();$("zoom-open").focus();return;}
  i=single.matches?target:Math.min(pages.length-1,target+(target%2));
  draw();$("zoom-open").focus();
 }
@@ -242,11 +243,11 @@ $("toc-open").addEventListener("click",()=>{
  tocJumped=false;tocDialog.showModal();
  $("toc-list").querySelector("button")?.focus();
 });
-$("advent-open").addEventListener("click",()=>jumpToChapter(20));
+$("advent-open").addEventListener("click",()=>jumpToChapter(19));
 $("toc-close").addEventListener("click",()=>tocDialog.close());
 tocDialog.addEventListener("close",()=>{if(!tocJumped)$("toc-open").focus();});
 if(typeof ResizeObserver!=="undefined")new ResizeObserver(placeContents).observe(book);
 
-if(location.hash==="#advent-2026"){i=single.matches?19:20;}
+if(location.hash==="#advent-2026"){i=single.matches?18:19;}
 draw();
 </script></html>
